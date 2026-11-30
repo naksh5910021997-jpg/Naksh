@@ -233,7 +233,7 @@ export default function AdminProductsPage() {
                 <p className="text-sm font-black uppercase tracking-tight">{p.name}</p>
                 <p className="text-[9px] text-gray-400 uppercase tracking-widest">{p.category?.name || 'Uncategorized'}</p>
                 <p className="text-[8px] text-gray-300 uppercase tracking-widest mt-1">
-                  {(p.garmentType || 'tshirt') === 'trouser' ? 'Trouser' : 'T-Shirt'} • {p.productType || 'No type'}
+                  {p.garmentType === 'trouser' ? 'Trouser' : p.garmentType === 'hoodie' ? 'Hoodie' : 'T-Shirt'} • {p.productType || 'No type'}
                 </p>
               </div>
             </div>

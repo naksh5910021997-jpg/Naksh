@@ -251,7 +251,7 @@ export default async function ProductDetailPage({ params }) {
                  ...(product.garmentType === 'trouser' ? [
                    { label: 'Rise', value: product.trouserDetails?.rise },
                    { label: 'Leg Style', value: product.trouserDetails?.legStyle },
-                   { label: 'Waist', value: product.trouserDetails?.waistType },
+                   { label: 'Waistband', value: product.trouserDetails?.waistType },
                    { label: 'Closure', value: product.trouserDetails?.closure },
                    { label: 'Length', value: product.trouserDetails?.length },
                    { label: 'Pockets', value: product.trouserDetails?.pockets },

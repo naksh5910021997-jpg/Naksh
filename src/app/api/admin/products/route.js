@@ -3,7 +3,7 @@ import connectDB from '@/lib/mongodb';
 import Product from '@/models/Product';
 import { authMiddleware } from '@/middleware/auth';
 import { deleteMultipleImages, uploadImage } from '@/lib/cloudinary';
-import { PRODUCT_TYPES, LEGACY_KIDS_SIZES, getSizeOptions } from '@/lib/product-config';
+import { PRODUCT_TYPES, LEGACY_KIDS_SIZES, LEGACY_TROUSER_SIZES, getSizeOptions } from '@/lib/product-config';
 
 function normalizeProductData(data) {
   const garmentType = data.garmentType || 'tshirt';
@@ -19,7 +19,7 @@ function normalizeProductData(data) {
 
   const sizeType = data.sizeType === 'kids' ? 'kids' : 'adult';
   // Legacy age-wise sizes stay valid so older products can still be saved.
-  const allowedSizes = [...getSizeOptions(garmentType, sizeType), ...LEGACY_KIDS_SIZES];
+  const allowedSizes = [...getSizeOptions(garmentType, sizeType), ...LEGACY_KIDS_SIZES, ...(garmentType === 'trouser' ? LEGACY_TROUSER_SIZES : [])];
   if (data.sizes?.some(({ size }) => !allowedSizes.includes(String(size)))) {
     throw new Error(`One or more sizes are invalid for ${sizeType === 'kids' ? 'kids ' : ''}${garmentType === 'trouser' ? 'trousers' : garmentType === 'hoodie' ? 'hoodies' : 'T-shirts'}`);
   }

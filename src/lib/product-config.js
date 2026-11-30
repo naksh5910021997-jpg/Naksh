@@ -33,7 +33,7 @@ export const PRODUCT_TYPES = {
 
 export const SIZE_OPTIONS = {
   tshirt: ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'],
-  trouser: ['26', '28', '30', '32', '34', '36', '38', '40', '42', '44', '46', '48'],
+  trouser: ['1 Y', '2 Y', '3/4 Y', '5/6 Y', '7/8 Y', '9/10 Y', '11/12 Y'],
   hoodie: ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'],
 };
 
@@ -51,7 +51,7 @@ export const LEGACY_KIDS_SIZES = ['9/12-M', '12/18-M', '18/24-M', '24/36-M', '3/
 
 export const DEFAULT_SIZES = {
   tshirt: ['S', 'M', 'L', 'XL'],
-  trouser: ['30', '32', '34', '36'],
+  trouser: ['1 Y', '2 Y', '3/4 Y', '5/6 Y', '7/8 Y', '9/10 Y', '11/12 Y'],
   hoodie: ['S', 'M', 'L', 'XL'],
 };
 
@@ -64,20 +64,26 @@ export const TROUSER_OPTIONS = {
 };
 
 export const ALL_PRODUCT_TYPES = Object.values(PRODUCT_TYPES).flat().map(({ value }) => value);
-export const ALL_SIZES = [...new Set([...Object.values(SIZE_OPTIONS).flat(), ...KIDS_SIZES, ...LEGACY_KIDS_SIZES])];
+export const LEGACY_TROUSER_SIZES = ['26', '28', '30', '32', '34', '36', '38', '40', '42', '44', '46', '48'];
+export const ALL_SIZES = [...new Set([...Object.values(SIZE_OPTIONS).flat(), ...KIDS_SIZES, ...LEGACY_KIDS_SIZES, ...LEGACY_TROUSER_SIZES])];
 
 export function getSizeOptions(garmentType = 'tshirt', sizeType = 'adult') {
+  if (garmentType === 'trouser') return SIZE_OPTIONS.trouser;
   if (sizeType === 'kids') return KIDS_SIZES;
   return SIZE_OPTIONS[garmentType] || SIZE_OPTIONS.tshirt;
 }
 
-// Trousers are labelled by waist, except kids trousers which use age-wise sizes.
-export function getSizeLabel(garmentType, sizeType) {
-  return garmentType === 'trouser' && sizeType !== 'kids' ? 'Waist' : 'Size';
+// Naksh trousers use age-wise sizing.
+export function getSizeLabel(garmentType) {
+  return garmentType === 'trouser' ? 'Age' : 'Size';
 }
 
 export function getDefaultSizeVariants(garmentType = 'tshirt', sizeType = 'adult') {
-  const defaults = sizeType === 'kids' ? KIDS_SIZES : (DEFAULT_SIZES[garmentType] || DEFAULT_SIZES.tshirt);
+  const defaults = garmentType === 'trouser'
+    ? DEFAULT_SIZES.trouser
+    : sizeType === 'kids'
+      ? KIDS_SIZES
+      : (DEFAULT_SIZES[garmentType] || DEFAULT_SIZES.tshirt);
   return defaults.map((size) => ({
     size,
     stock: 0,

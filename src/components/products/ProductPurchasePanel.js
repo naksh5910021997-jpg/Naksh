@@ -155,7 +155,7 @@ export default function ProductPurchasePanel({ product }) {
       {sizes.length > 0 && (
         <div>
           <h3 className="text-[10px] uppercase tracking-widest font-black mb-3 text-text opacity-60">
-            {product.garmentType === 'trouser' && product.sizeType !== 'kids' ? 'Select Waist Size *' : 'Select Size *'}
+            {product.garmentType === 'trouser' ? 'Select Age *' : 'Select Size *'}
           </h3>
           <div className="grid grid-cols-3 gap-2">
             {sizes.map((size) => {

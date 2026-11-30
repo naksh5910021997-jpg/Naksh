@@ -22,8 +22,8 @@ export async function GET(request) {
     const garmentType = searchParams.get('garmentType');
     if (garmentType === 'tshirt') {
       filter.$and = [{ $or: [{ garmentType: 'tshirt' }, { garmentType: { $exists: false } }] }];
-    } else if (garmentType === 'trouser') {
-      filter.garmentType = 'trouser';
+    } else if (garmentType === 'trouser' || garmentType === 'hoodie') {
+      filter.garmentType = garmentType;
     }
 
     // Category filter
@@ -84,12 +84,13 @@ export async function GET(request) {
     // Search filter
     if (searchParams.get('search')) {
       const searchTerm = searchParams.get('search');
-      filter.$or = [
+      const searchConditions = [
         { name: { $regex: searchTerm, $options: 'i' } },
         { description: { $regex: searchTerm, $options: 'i' } },
         { keywords: { $in: [new RegExp(searchTerm, 'i')] } },
         { material: { $regex: searchTerm, $options: 'i' } }
       ];
+      filter.$and = [...(filter.$and || []), { $or: searchConditions }];
     }
 
     // Build sort object

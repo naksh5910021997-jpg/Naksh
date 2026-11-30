@@ -24,7 +24,7 @@ export default function ProductForm({ product = null }) {
   const [activeTab, setActiveTab] = useState('core');
   const editId = searchParams.get('edit');
   const isEditing = !!editId;
-  const requestedGarmentType = searchParams.get('garmentType') === 'trouser' ? 'trouser' : 'tshirt';
+  const requestedGarmentType = GARMENT_TYPES.some(({ value }) => value === searchParams.get('garmentType')) ? searchParams.get('garmentType') : 'tshirt';
   const initialGarmentType = product?.garmentType || requestedGarmentType;
   const initialSizeType = product?.sizeType || 'adult';
   const [formData, setFormData] = useState({
@@ -442,7 +442,7 @@ export default function ProductForm({ product = null }) {
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-4">
             <h1 className="text-xl font-semibold">
-              {isEditing ? 'Edit Product' : `New ${formData.garmentType === 'trouser' ? 'Trouser' : 'T-Shirt'}`}
+              {isEditing ? 'Edit Product' : `New ${GARMENT_TYPES.find(({ value }) => value === formData.garmentType)?.label || 'Product'}`}
             </h1>
             <span className={`px-2 py-1 text-xs font-medium rounded-full ${formData.status === 'active' ? 'bg-green-100 text-green-700' :
               formData.status === 'draft' ? 'bg-yellow-100 text-yellow-700' :
@@ -512,7 +512,7 @@ export default function ProductForm({ product = null }) {
                     onChange={handleChange}
                     required
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none transition-all"
-                    placeholder={formData.garmentType === 'trouser' ? 'e.g. Classic Straight Chinos' : 'e.g. Classic Cotton T-Shirt'}
+                    placeholder={formData.garmentType === 'trouser' ? 'e.g. Classic Straight Chinos' : formData.garmentType === 'hoodie' ? 'e.g. Kids Fleece Pullover Hoodie' : 'e.g. Classic Cotton T-Shirt'}
                   />
                 </div>
 
@@ -603,7 +603,7 @@ export default function ProductForm({ product = null }) {
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                      {formData.garmentType === 'trouser' ? 'Trouser Type' : 'T-Shirt Type'} <span className="text-red-500">*</span>
+                      {formData.garmentType === 'trouser' ? 'Trouser Type' : formData.garmentType === 'hoodie' ? 'Hoodie Type' : 'T-Shirt Type'} <span className="text-red-500">*</span>
                     </label>
                     <select
                       name="productType"
@@ -1158,7 +1158,7 @@ export default function ProductForm({ product = null }) {
                       </select>
                     </div>
                   </>
-                ) : (
+                ) : formData.garmentType === 'trouser' ? (
                   <>
                     {[
                       { field: 'rise', label: 'Rise', options: TROUSER_OPTIONS.rise },
@@ -1197,6 +1197,8 @@ export default function ProductForm({ product = null }) {
                       />
                     </div>
                   </>
+                ) : (
+                  <div className="md:col-span-2 rounded-lg bg-gray-50 p-4 text-sm text-gray-500">For hoodies, set the Hoodie Type, Fit, Material, GSM, Pattern, Colors, Sizes, and Features above.</div>
                 )}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">

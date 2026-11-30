@@ -1,7 +1,7 @@
 export const SITE_URL = 'https://www.nakshshop.com';
 export const SITE_NAME = 'Naksh Shop';
 export const SITE_DESCRIPTION =
-  'Naksh Shop — a Karachi, Pakistan clothing brand for premium t-shirts and trousers. Order online, delivery across Karachi, confirm via WhatsApp.';
+  'Naksh Shop — a Karachi, Pakistan clothing brand for premium kids t-shirts, trousers and hoodies. Order online, delivery across Karachi, confirm via WhatsApp.';
 
 export const BUSINESS = {
   name: 'Naksh Shop',

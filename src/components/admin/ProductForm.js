@@ -1170,7 +1170,7 @@ export default function ProductForm({ product = null }) {
                     {[
                       { field: 'rise', label: 'Rise', options: TROUSER_OPTIONS.rise },
                       { field: 'legStyle', label: 'Leg Style', options: TROUSER_OPTIONS.legStyle },
-                      { field: 'waistType', label: 'Waist Type', options: TROUSER_OPTIONS.waistType },
+                      { field: 'waistType', label: 'Waistband Type', options: TROUSER_OPTIONS.waistType },
                       { field: 'closure', label: 'Closure', options: TROUSER_OPTIONS.closure },
                       { field: 'length', label: 'Length', options: TROUSER_OPTIONS.length },
                     ].map(({ field, label, options }) => (

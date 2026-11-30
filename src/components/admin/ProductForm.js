@@ -26,7 +26,7 @@ export default function ProductForm({ product = null }) {
   const isEditing = !!editId;
   const requestedGarmentType = GARMENT_TYPES.some(({ value }) => value === searchParams.get('garmentType')) ? searchParams.get('garmentType') : 'tshirt';
   const initialGarmentType = product?.garmentType || requestedGarmentType;
-  const initialSizeType = product?.sizeType || 'adult';
+  const initialSizeType = initialGarmentType === 'trouser' ? 'kids' : (product?.sizeType || 'adult');
   const [formData, setFormData] = useState({
     name: product?.name || '',
     description: product?.description || '',
@@ -103,7 +103,7 @@ export default function ProductForm({ product = null }) {
           basePrice: p.basePrice || '',
           category: p.category?._id || p.category || '',
           garmentType: p.garmentType || 'tshirt',
-          sizeType: p.sizeType || 'adult',
+          sizeType: p.garmentType === 'trouser' ? 'kids' : (p.sizeType || 'adult'),
           productType: p.productType || 'half-sleeve',
           material: p.material || '',
           fabricType: p.fabricType || 'cotton',
@@ -168,7 +168,8 @@ export default function ProductForm({ product = null }) {
       ...current,
       garmentType,
       productType: PRODUCT_TYPES[garmentType][0].value,
-      sizes: getDefaultSizeVariants(garmentType, current.sizeType),
+      sizeType: garmentType === 'trouser' ? 'kids' : current.sizeType,
+      sizes: getDefaultSizeVariants(garmentType, garmentType === 'trouser' ? 'kids' : current.sizeType),
     }));
   };
 
@@ -567,6 +568,11 @@ export default function ProductForm({ product = null }) {
                     </select>
                     <p className="mt-1 text-xs text-amber-600">Changing this resets size variants.</p>
                   </div>
+                  {formData.garmentType === 'trouser' ? (
+                    <div className="rounded-lg border border-gray-200 bg-gray-50 p-3 text-sm text-gray-600">
+                      Trouser sizes are age-wise: 1 Y to 11/12 Y.
+                    </div>
+                  ) : (
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
                       Size Category <span className="text-red-500">*</span>
@@ -582,8 +588,9 @@ export default function ProductForm({ product = null }) {
                         <option key={type.value} value={type.value}>{type.label}</option>
                       ))}
                     </select>
-                    <p className="mt-1 text-xs text-amber-600">Kids = age-wise sizes (3/9 Months ... 9/12 Years). Changing this resets size variants.</p>
+                    <p className="mt-1 text-xs text-amber-600">Kids = age-wise sizes. Changing this resets size variants.</p>
                   </div>
+                  )}
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
                       Category <span className="text-red-500">*</span>
@@ -786,7 +793,7 @@ export default function ProductForm({ product = null }) {
             <div className="bg-white rounded-xl border border-gray-200 p-4 md:p-6">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-lg font-medium">
-                  {getSizeLabel(formData.garmentType, formData.sizeType)}-wise Pricing
+                  {getSizeLabel(formData.garmentType)}-wise Pricing
                 </h2>
                 <button
                   type="button"
@@ -802,7 +809,7 @@ export default function ProductForm({ product = null }) {
                   <div key={index} className="border border-gray-200 rounded-lg p-4">
                     <div className="flex items-center justify-between mb-4">
                       <h3 className="font-medium">
-                        {getSizeLabel(formData.garmentType, formData.sizeType)} {sizeItem.size}
+                        {getSizeLabel(formData.garmentType)} {sizeItem.size}
                       </h3>
                       <button
                         type="button"

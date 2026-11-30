@@ -77,7 +77,11 @@ export function getSizeLabel(garmentType, sizeType) {
 }
 
 export function getDefaultSizeVariants(garmentType = 'tshirt', sizeType = 'adult') {
-  const defaults = sizeType === 'kids' ? KIDS_SIZES : (DEFAULT_SIZES[garmentType] || DEFAULT_SIZES.tshirt);
+  const defaults = garmentType === 'trouser'
+    ? DEFAULT_SIZES.trouser
+    : sizeType === 'kids'
+      ? KIDS_SIZES
+      : (DEFAULT_SIZES[garmentType] || DEFAULT_SIZES.tshirt);
   return defaults.map((size) => ({
     size,
     stock: 0,

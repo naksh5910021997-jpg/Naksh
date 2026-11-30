@@ -4,13 +4,13 @@ import { Suspense } from 'react';
 import ProductsPageContent from '../../components/products/ProductsPageContent';
 
 export const metadata = {
-  title: 'Shop All T-Shirts & Trousers Online in Pakistan',
+  title: 'Shop Kids T-Shirts, Trousers & Hoodies Online in Pakistan',
   description:
-    'Browse Naksh Shop’s full collection of premium t-shirts and trousers. Order online, delivery across Karachi, confirm your order via WhatsApp.',
+    'Browse Naksh Shop’s premium kids t-shirts, trousers and hoodies. Order online with delivery across Karachi and WhatsApp confirmation.',
   alternates: { canonical: '/products' },
   openGraph: {
-    title: 'Shop All T-Shirts & Trousers — Naksh Shop',
-    description: 'Browse the full Naksh Shop collection. Karachi delivery, WhatsApp ordering.',
+    title: 'Shop Kids T-Shirts, Trousers & Hoodies — Naksh Shop',
+    description: 'Browse the full Naksh Shop collection including kids hoodies. Karachi delivery, WhatsApp ordering.',
     url: '/products',
   },
 };

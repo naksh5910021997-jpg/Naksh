@@ -1,6 +1,7 @@
 export const GARMENT_TYPES = [
   { value: 'tshirt', label: 'T-Shirt' },
   { value: 'trouser', label: 'Trouser' },
+  { value: 'hoodie', label: 'Hoodie' },
 ];
 
 export const PRODUCT_TYPES = {
@@ -21,11 +22,19 @@ export const PRODUCT_TYPES = {
     { value: 'jogger', label: 'Jogger' },
     { value: 'track-pants', label: 'Track Pants' },
   ],
+  hoodie: [
+    { value: 'pullover', label: 'Pullover Hoodie' },
+    { value: 'zip-up', label: 'Zip-Up Hoodie' },
+    { value: 'fleece', label: 'Fleece Hoodie' },
+    { value: 'lightweight', label: 'Lightweight Hoodie' },
+    { value: 'oversized', label: 'Oversized Hoodie' },
+  ],
 };
 
 export const SIZE_OPTIONS = {
   tshirt: ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'],
   trouser: ['26', '28', '30', '32', '34', '36', '38', '40', '42', '44', '46', '48'],
+  hoodie: ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'],
 };
 
 // Age-wise sizes for kids products. Shared by all garments.
@@ -43,6 +52,7 @@ export const LEGACY_KIDS_SIZES = ['9/12-M', '12/18-M', '18/24-M', '24/36-M', '3/
 export const DEFAULT_SIZES = {
   tshirt: ['S', 'M', 'L', 'XL'],
   trouser: ['30', '32', '34', '36'],
+  hoodie: ['S', 'M', 'L', 'XL'],
 };
 
 export const TROUSER_OPTIONS = {

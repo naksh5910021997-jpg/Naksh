@@ -200,7 +200,7 @@ export default function ProductsPageContent() {
 
             {filters.garmentType && (
               <span className="bg-card-bg border border-accent-dim px-3 py-1 rounded-sm text-xs font-bold text-text flex items-center gap-2">
-                Garment: {filters.garmentType === 'trouser' ? 'Trouser' : 'T-Shirt'}
+                Garment: {filters.garmentType === 'trouser' ? 'Trouser' : filters.garmentType === 'hoodie' ? 'Hoodie' : 'T-Shirt'}
                 <button onClick={() => handleFilterChange({ garmentType: '', type: '' })} className="text-text opacity-60 hover:opacity-100">×</button>
               </span>
             )}

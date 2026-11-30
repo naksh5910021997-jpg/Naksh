@@ -243,7 +243,8 @@ export default async function ProductDetailPage({ params }) {
             <div className="pt-6 space-y-3">
                {[
                  { label: 'SKU', value: product.productSku || product.sku },
-                 { label: 'Garment', value: product.garmentType === 'trouser' ? 'Trouser' : 'T-Shirt' },
+                 { label: 'Garment', value: product.garmentType === 'trouser' ? 'Trouser' : product.garmentType === 'hoodie' ? 'Hoodie' : 'T-Shirt' },
+                 ...(product.garmentType === 'hoodie' ? [{ label: 'Hoodie Style', value: product.productType?.replace('-', ' ') }] : []),
                  { label: 'Category', value: product.category?.name, link: `/categories/${product.category?.slug}` },
                  { label: 'Origin', value: product.madeIn },
                  { label: 'Type', value: product.productType?.replace('-', ' ') },
@@ -254,7 +255,7 @@ export default async function ProductDetailPage({ params }) {
                    { label: 'Closure', value: product.trouserDetails?.closure },
                    { label: 'Length', value: product.trouserDetails?.length },
                    { label: 'Pockets', value: product.trouserDetails?.pockets },
-                 ] : [
+                 ] : product.garmentType === 'hoodie' ? [] : [
                    { label: 'Neckline', value: product.neckline },
                    { label: 'Sleeve', value: product.sleeveLength },
                  ]),

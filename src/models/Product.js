@@ -43,7 +43,7 @@ const ProductSchema = new mongoose.Schema({
   // The default preserves all products created before this field was introduced.
   garmentType: {
     type: String,
-    enum: ['tshirt', 'trouser'],
+    enum: ['tshirt', 'trouser', 'hoodie'],
     required: true,
     default: 'tshirt',
   },

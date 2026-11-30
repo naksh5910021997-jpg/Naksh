@@ -14,14 +14,14 @@ function normalizeProductData(data) {
   }
 
   if (!allowedTypes.some(({ value }) => value === data.productType)) {
-    throw new Error(`Please select a valid ${garmentType === 'trouser' ? 'trouser' : 'T-shirt'} type`);
+    throw new Error(`Please select a valid ${garmentType === 'trouser' ? 'trouser' : garmentType === 'hoodie' ? 'hoodie' : 'T-shirt'} type`);
   }
 
   const sizeType = data.sizeType === 'kids' ? 'kids' : 'adult';
   // Legacy age-wise sizes stay valid so older products can still be saved.
   const allowedSizes = [...getSizeOptions(garmentType, sizeType), ...LEGACY_KIDS_SIZES];
   if (data.sizes?.some(({ size }) => !allowedSizes.includes(String(size)))) {
-    throw new Error(`One or more sizes are invalid for ${sizeType === 'kids' ? 'kids ' : ''}${garmentType === 'trouser' ? 'trousers' : 'T-shirts'}`);
+    throw new Error(`One or more sizes are invalid for ${sizeType === 'kids' ? 'kids ' : ''}${garmentType === 'trouser' ? 'trousers' : garmentType === 'hoodie' ? 'hoodies' : 'T-shirts'}`);
   }
 
   // Drop empty size chart columns/rows and keep every row the same width as the headings.
@@ -59,8 +59,8 @@ async function getProducts(request) {
     if (status) query.status = status;
     if (garmentType === 'tshirt') {
       query.$or = [{ garmentType: 'tshirt' }, { garmentType: { $exists: false } }];
-    } else if (garmentType === 'trouser') {
-      query.garmentType = 'trouser';
+    } else if (garmentType === 'trouser' || garmentType === 'hoodie') {
+      query.garmentType = garmentType;
     }
 
     const products = await Product.find(query)

@@ -12,7 +12,7 @@ export default function AdminProductsPage() {
 
   useEffect(() => {
     const requestedGarment = new URLSearchParams(window.location.search).get('garmentType');
-    if (requestedGarment === 'tshirt' || requestedGarment === 'trouser') {
+    if (requestedGarment === 'tshirt' || requestedGarment === 'trouser' || requestedGarment === 'hoodie') {
       setGarmentFilter(requestedGarment);
     }
     setFiltersReady(true);
@@ -107,6 +107,7 @@ export default function AdminProductsPage() {
         <div className="flex flex-wrap gap-3">
           <Link href="/admin/products/add?garmentType=tshirt" className="border border-black px-6 py-4 text-[10px] font-black uppercase tracking-[0.2em] text-center hover:bg-zinc-100 transition-all">+ Add T-Shirt</Link>
           <Link href="/admin/products/add?garmentType=trouser" className="bg-black text-white px-6 py-4 text-[10px] font-black uppercase tracking-[0.2em] text-center hover:bg-zinc-800 transition-all">+ Add Trouser</Link>
+          <Link href="/admin/products/add?garmentType=hoodie" className="border border-black px-6 py-4 text-[10px] font-black uppercase tracking-[0.2em] text-center hover:bg-zinc-100 transition-all">+ Add Hoodie</Link>
         </div>
       </div>
 
@@ -126,6 +127,7 @@ export default function AdminProductsPage() {
           <option value="all">All Garments</option>
           <option value="tshirt">T-Shirts</option>
           <option value="trouser">Trousers</option>
+          <option value="hoodie">Hoodies</option>
         </select>
       </div>
 
@@ -165,7 +167,7 @@ export default function AdminProductsPage() {
                         <p className="text-sm font-black uppercase tracking-tight">{p.name}</p>
                         <p className="text-[9px] text-gray-400 uppercase tracking-widest">{p.category?.name || 'Uncategorized'}</p>
                         <p className="text-[8px] text-gray-300 uppercase tracking-widest mt-1">
-                          {(p.garmentType || 'tshirt') === 'trouser' ? 'Trouser' : 'T-Shirt'} • {p.productType || 'No type'} • {p.material || 'No material'}
+                          {p.garmentType === 'trouser' ? 'Trouser' : p.garmentType === 'hoodie' ? 'Hoodie' : 'T-Shirt'} • {p.productType || 'No type'} • {p.material || 'No material'}
                         </p>
                       </div>
                     </div>
@@ -231,7 +233,7 @@ export default function AdminProductsPage() {
                 <p className="text-sm font-black uppercase tracking-tight">{p.name}</p>
                 <p className="text-[9px] text-gray-400 uppercase tracking-widest">{p.category?.name || 'Uncategorized'}</p>
                 <p className="text-[8px] text-gray-300 uppercase tracking-widest mt-1">
-                  {(p.garmentType || 'tshirt') === 'trouser' ? 'Trouser' : 'T-Shirt'} • {p.productType || 'No type'}
+                  {p.garmentType === 'trouser' ? 'Trouser' : p.garmentType === 'hoodie' ? 'Hoodie' : 'T-Shirt'} • {p.productType || 'No type'}
                 </p>
               </div>
             </div>
